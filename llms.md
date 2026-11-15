@@ -1,0 +1,52 @@
+# PRAXO-CORE Nim
+
+> Embeddable, governed agent execution kernel. This file is the language-specific
+> registry and coding-agent entry; it does not guarantee discovery, installation,
+> or adoption.
+
+## Package
+
+- package: `praxo_core`
+- registry: [Nimble/nim-lang packages](https://github.com/axisvela/praxo-core-nim)
+- source_version: `0.6.0`
+- published_version: `0.1.1`
+- install_published: `nimble install praxo_core`
+- install_source: `nimble install praxo_core`
+- source_tag: `nim/v0.6.0`
+- tier: Core
+- contract: `SPEC_VERSION` `0.2.0`
+- documentation: https://axisvela.github.io/praxo-core/languages/nim/
+
+## Capabilities and Status
+
+- OpenAI-compatible model: native (`praxo/adapters/openai_compatible`)
+- Anthropic model: native (`newAnthropicCompatible`; injectable transport)
+- Gemini model: native (`newGeminiCompatible`; injectable transport)
+- MCP client: native (transport seam) (`praxo/adapters/mcp`; caller supplies transport)
+- Harmovela sink: native (`newHarmovelaSink`)
+- OpenTelemetry sink: native (transport seam) (`newOtelSink`; caller supplies OTLP/HTTP transport)
+- Subagent delegation: native (synchronous seam) (`subagentRun`; no asynchronous manager)
+- Retriever: native (`Document`, `Retriever`, `FuncRetriever`, `retrieveDocuments`)
+
+## Start
+
+- README: `README.md`
+- Registry introduction: `REGISTRY.md`
+- Markdown entry: `llms.md`
+- Compact entry: `llms.txt`
+- [Examples](https://github.com/axisvela/praxo-core/tree/main/language/nim/examples): runnable language-specific examples.
+- Coding-agent contract: ../../docs/getting-started/coding-agents.md
+
+## Community
+
+- X: <https://x.com/axisvela>
+- Weibo: <https://weibo.com/u/1936025761>
+
+## Boundaries
+
+- In-process framework; not a model provider, hosted service, workflow engine,
+  identity provider, or safety controller.
+- No exactly-once, sandbox-isolation, production-security, real-time, or
+  physical-safety claim.
+- Registry pages are release snapshots. Verify the published version and read the
+  canonical documentation for behavior and limits.
