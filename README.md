@@ -1,7 +1,7 @@
 # PRAXO-CORE for Nim
 
 PRAXO-CORE is an embeddable, MIT-licensed agent framework. This package is its
-native Nim Core with source tag `nim/v0.6.0`. It passes all eleven shared vector
+native Nim Core with source tag `nim/v0.8.0`. It passes all eleven shared vector
 groups with `Nim 2.2.12` and includes the native agent loop, context compaction,
 memory store, path policy, checkpoint allowlist, tool-call parsing, and opt-in
 agent tool selection, PII redaction, structured output, call limits, and
@@ -9,8 +9,8 @@ human-in-the-loop interrupts. Vector coverage does not establish full Core
 parity or production readiness.
 
 The Core does not call Go or another language runtime. It includes an optional
-OpenAI-compatible, Anthropic, and Gemini model adapters; plugin hosts remain
-outside the declared Core scope.
+OpenAI-compatible, Anthropic, and Gemini model adapters, plus a JSON-Lines
+process plugin host that binds the C Core.
 
 ## Registry and Coding-Agent Entry
 
@@ -19,7 +19,7 @@ outside the declared Core scope.
 - [Examples](https://github.com/axisvela/praxo-core/tree/main/language/nim/examples): runnable language-specific examples.
 - Coding-agent contract: [docs/getting-started/coding-agents.md](https://github.com/axisvela/praxo-core/blob/main/docs/getting-started/coding-agents.md)
 - Registry: [Nimble/nim-lang packages](https://github.com/axisvela/praxo-core-nim)
-- Community: [X](https://x.com/axisvela) · [Weibo](https://weibo.com/u/1936025761)
+- Community: [X](https://x.com/axisvela) · [Weibo](https://weibo.com/u/1936025761) · [LinkedIn](https://www.linkedin.com/company/axisvela/) · [Facebook](https://www.facebook.com/profile.php?id=61596905732406) · [YouTube](https://www.youtube.com/@axisvela) · [Discord](https://discord.com/channels/1575163993767809064/1575164343148875977) · [GitHub Discussions](https://github.com/axisvela/praxo-core/discussions) · [GitHub Issues](https://github.com/axisvela/praxo-core/issues) · [Documentation](https://axisvela.github.io/praxo-core/) · [Architect](https://axisvela.architect.pub)
 
 ## Install
 
@@ -71,7 +71,7 @@ The callback receives the current messages and tool specifications on each
 step. It returns a response including any tool calls and usage. Catchable
 errors propagate through the agent and can trigger `fallbackModel`.
 
-For an OpenAI-compatible endpoint, use the non-streaming adapter:
+For an OpenAI-compatible endpoint, use the adapter:
 
 ```nim
 let adapter = newOpenAICompatible(
@@ -84,7 +84,10 @@ let result = runAgent(newAgentOptions(model), newSession("s1"), "Hi")
 ```
 
 The adapter maps tool calls, usage, and `tool_choice`. It accepts an injected
-`Transport` for deterministic tests. Streaming is not implemented.
+`Transport` for deterministic tests. `generateStream` sets `stream: true`,
+parses SSE, reassembles content, fragmented tool calls, usage, and
+`finish_reason`, and calls the delta callback. Inject `streamTransport` returning
+raw SSE text; set `options.onDelta` to use it through the agent.
 
 Set `options.toolSelection = some(toolSelection(@["echo"]))` (import
 `std/options`) to advertise only selected tools and reject calls to other
@@ -126,15 +129,24 @@ approval fallback; the decision handler takes precedence. Middleware in
 `options.middleware` runs after the initial policy and before the interrupt
 check.
 
-A runnable approval example is in [`examples/hitl/`](examples/hitl/).
+A runnable approval example is in [`language/go/examples/hitl/`](language/go/examples/hitl/).
 
 Public declarations are inventoried in [`api/0.5.0.txt`](api/0.5.0.txt).
+
+## Representative Flows
+
+- [Representative chain](language/go/examples/representative-chain/): deterministic MCP
+  record, final-argument authorization, child delegation, OTel/Harmovela events,
+  and an edited denial with zero effects.
+- [Advanced delegation](language/go/examples/advanced-delegation/): application-level
+  parent/child scope plus six governance negative checks.
 
 ## Anthropic and Gemini Adapters
 
 `newAnthropicCompatible` and `newGeminiCompatible` provide native model adapters
 for the Messages and generateContent APIs. Both accept an injected transport for
-deterministic tests.
+deterministic tests. `generateStream` reassembles Anthropic and Gemini SSE through
+`streamTransport`.
 
 ```nim
 let claude = newAnthropicCompatible("https://api.anthropic.com", "claude-sonnet-4-5", apiKey = "ak")
@@ -212,8 +224,7 @@ let task = subagentRun(proc(request: SubagentRequest): SubagentResult =
   are not cross-process unique.
 - Path checks are lexical and confined by separator boundaries. They do not
   resolve symlinks or replace operating-system sandboxing.
-- Provider adapters, streaming wire encodings, and plugin hosts are not part of
-  this Core.
+- Provider adapters and streaming wire encodings are not part of this Core.
 
 The source is MIT; see [LICENSE](LICENSE). Nim, MinGW, and other toolchain
 components are separate projects, not vendored code.

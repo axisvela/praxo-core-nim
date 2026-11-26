@@ -1,4 +1,4 @@
-# PRAXO-CORE Nim API 0.6.0
+# PRAXO-CORE Nim API 0.8.0
 # SPEC_VERSION 0.2.0
 
 Action
@@ -26,8 +26,10 @@ Message
 Model
 PathChecker
 PathGrant
+PluginProcessError
 Policy
 PraxoError
+ProcessHost
 ROLE_ASSISTANT
 ROLE_SYSTEM
 ROLE_TOOL
@@ -72,6 +74,7 @@ filterSink
 fromInts
 fromStrings
 generate
+generateStream
 getArray
 getBool
 getFloat
@@ -79,6 +82,7 @@ getInt
 getNode
 getObject
 getString
+invoke
 isNullNode
 jsonEquals
 marshal
@@ -131,7 +135,9 @@ retrieveDocuments
 runAgent
 scriptedModel
 selectTools
+start
 staticModel
+stop
 streamKinds
 stripToolCallMarkup
 structuredOutput

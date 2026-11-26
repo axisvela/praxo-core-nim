@@ -1,5 +1,24 @@
 # Nim Core Release Notes
 
+## 0.8.0 - 2026-11-26
+
+Source tag `nim/v0.8.0`.
+
+- Minor release for AI-native reference applications, scenario tutorials, and the Go examples layout refresh.
+
+## 0.7.0 - 2026-11-20
+
+Source tag `nim/v0.7.0`.
+
+### Added
+
+- `plugin_process.start` binds the C process host over JSON Lines with
+  token authentication.
+- Deterministic representative-chain example covering MCP, final-argument
+  authorization, governed child delegation, OTel/Harmovela events, and an edited
+  denial with zero effects.
+- Advanced-delegation example plus six application-level governance checks.
+
 ## 0.6.0 - 2026-11-15
 
 Source tag `nim/v0.6.0`.
@@ -12,7 +31,7 @@ Source tag `nim/v0.6.0`.
 - `AgentOptions.middleware` with `ToolMiddleware` before-tool hooks.
 - Tool calls now emit `tool.interrupt` and support approve, edit, reject, and
   respond decisions. Edit reauthorizes replaced arguments before the effect.
-- `examples/hitl/` with approve and edited-argument denial scenarios.
+- `language/go/examples/hitl/` with approve and edited-argument denial scenarios.
 
 ### Changed
 
