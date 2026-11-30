@@ -129,6 +129,21 @@ proc testRunIds() =
   let second = runAgent(newAgentOptions(model), newSession("s1"), "hi")
   assert first.runId != second.runId
 
+proc testStartupEventFailure() =
+  let sink = newSink()
+  sink.handler = proc(event: Event) =
+    if event.kind == "run.started":
+      raise newException(ValueError, "sink unavailable")
+  var options = newAgentOptions(staticModel("ok"))
+  options.events = sink
+  var caught = ""
+  try:
+    discard runAgent(options, newSession("s1"), "hi")
+  except ValueError as error:
+    caught = error.msg
+  assert caught == "sink unavailable"
+  assert sink.kinds == @["run.failed"]
+
 proc testAgentTool() =
   let model = scriptedModel(@[
     newResponse(newMessageAssistant("", @[
@@ -539,6 +554,7 @@ testContext()
 testPii()
 testAgent()
 testRunIds()
+testStartupEventFailure()
 testAgentTool()
 testCallbackModel()
 testCallbackErrors()
@@ -763,6 +779,32 @@ proc testGeminiCompatible() =
   assert streamResponse.message.toolCalls[0].arguments["text"].getStr() == "hi"
   assert streamResponse.usage.inputTokens == 4
   assert streamResponse.usage.outputTokens == 2
+
+  let incompleteEvents = @[
+    parseJsonText("{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"he\"}]}}]}"),
+    parseJsonText("{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"llo\"}]}}],\"usageMetadata\":{\"promptTokenCount\":4,\"candidatesTokenCount\":2}}"),
+  ]
+  var incompleteText = ""
+  for event in incompleteEvents:
+    if incompleteText.len > 0:
+      incompleteText.add("\n\n")
+    incompleteText.add("data: " & encodeJson(event))
+  let incompleteAdapter = newGeminiCompatible(
+    baseUrl = "http://example.test",
+    model = "gemini-test",
+    apiKey = "gk",
+    streamTransport = proc(path: string, payload: JsonNode): string =
+      return incompleteText,
+  )
+  var incompleteCaught = ""
+  try:
+    discard incompleteAdapter.generateStream(
+      request,
+      proc(delta: string) = discard,
+    )
+  except PraxoError as error:
+    incompleteCaught = errorCode(error)
+  assert incompleteCaught == "MODEL_STREAM"
 
 proc testHarmovelaSink() =
   var capturedPath = ""
