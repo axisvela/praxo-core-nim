@@ -1,5 +1,22 @@
 # Nim Core Release Notes
 
+## Unreleased
+
+## 0.15.0 - 2026-12-18
+
+Source tag `nim/v0.15.0`.
+
+- Resolve path links, bound HTTP/MCP reads and TLS identity checks, reject redirects, and initialize connection handles before cleanup.
+
+## 0.14.0 - 2026-12-13
+
+Source tag `nim/v0.14.0`.
+
+- Preflight experimental portable-config extensions before installing them, and
+  add optional failure cleanup for already activated values. Cleanup errors do
+  not replace the primary diagnostic; final teardown remains host-owned.
+- No stable API or active wire contract change.
+
 ## 0.13.0 - 2026-12-12
 
 Source tag `nim/v0.13.0`. The Nimble package version is `0.13.0`; the shipped

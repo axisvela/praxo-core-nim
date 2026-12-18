@@ -8,11 +8,10 @@ This is a language-specific discovery entry, not a guarantee of indexing or adop
 
 - package: `praxo_core`
 - registry: [Nimble/nim-lang packages (unverified)](https://github.com/axisvela/praxo-core-nim)
-- source_version: `0.13.0`
-- published_version: not published
-- install_published: not published
+- version: `0.15.0`
+- install: not published
 - install_source: `Source checkout: language/nim (see README build instructions)`
-- source_tag: `nim/v0.13.0`
+- source_tag: `nim/v0.15.0`
 - tier: Core
 - contract: `SPEC_VERSION` `0.3.0`
 - documentation: https://axisvela.github.io/praxo-core/languages/nim/
@@ -47,7 +46,7 @@ Application source is not end-to-end portfolio acceptance; read each README for 
 
 ## Capabilities and Status
 
-- OpenAI-compatible model: native (`praxo/adapters/openai_compatible`; SSE streaming reassembly)
+- OpenAI-compatible model: native (`praxo/adapters/openai_compatible`; built-in HTTP/1.1 transport over Nim std sockets with monotonic total deadline and 16 MiB normal / 64 MiB fully buffered SSE limit; HTTPS requires `-d:ssl`, runtime OpenSSL, and a trust store)
 - Anthropic model: native (`newAnthropicCompatible`; injectable transport; `generateStream` reassembles Anthropic SSE)
 - Gemini model: native (`newGeminiCompatible`; injectable transport; `generateStream` reassembles Gemini SSE)
 - MCP client: native (transport seam) (`praxo/adapters/mcp`; caller supplies transport)
@@ -62,8 +61,8 @@ Application source is not end-to-end portfolio acceptance; read each README for 
   identity provider, or safety controller.
 - No exactly-once, sandbox-isolation, production-security, real-time, or
   physical-safety claim.
-- Registry pages are release snapshots. Verify the published version and read the
-  canonical documentation for behavior and limits.
+- Registry pages are release snapshots. Verify the installed package version and
+  read the canonical documentation for behavior and limits.
 - Reference application sources are not end-to-end portfolio acceptance.
 
 ## Community
