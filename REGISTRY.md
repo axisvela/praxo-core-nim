@@ -4,8 +4,8 @@
 
 PRAXO-CORE (also written praxocore) provides an embeddable, MIT-licensed agent framework for Nim, with tool calling, policy hooks, human-in-the-loop approval, checkpoints, and execution events. Use the language-specific scope and verification evidence below; a package listing does not establish Go feature parity or production readiness.
 
-**Status:** not published to a registry. Current version `0.17.0`, source
-tag `nim/v0.17.0`. Registry pages are release snapshots; verify
+**Status:** not published to a registry. Current version `0.18.0`, source
+tag `nim/v0.18.0`. Registry pages are release snapshots; verify
 the installed package version before relying on a feature.
 
 ## Package
@@ -14,10 +14,10 @@ the installed package version before relying on a feature.
 | --- | --- |
 | Package | `praxo_core` |
 | Registry | [Nimble/nim-lang packages (unverified)](https://github.com/axisvela/praxo-core-nim) |
-| Version | `0.17.0` |
+| Version | `0.18.0` |
 | Install | not published |
 | Install (source/release prepared) | `Source checkout: language/nim (see README build instructions)` |
-| Source tag | `nim/v0.17.0` |
+| Source tag | `nim/v0.18.0` |
 | Tier | Core |
 | Contract | `SPEC_VERSION` `0.3.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/nim/ |
@@ -59,7 +59,7 @@ Application source is not end-to-end portfolio acceptance; read each README for 
 
 | Adapter | Status | Detail |
 | --- | --- | --- |
-| OpenAI-compatible model | native | `praxo/adapters/openai_compatible`; built-in HTTP/1.1 transport over Nim std sockets with monotonic total deadline and 16 MiB normal / 64 MiB fully buffered SSE limit; HTTPS requires `-d:ssl`, runtime OpenSSL, and a trust store |
+| OpenAI-compatible model | native | `praxo/adapters/openai_compatible`; built-in HTTP/1.1 transport over Nim std sockets with monotonic total deadline and 16 MiB normal / 64 MiB SSE limit, delivering SSE deltas incrementally as lines arrive; HTTPS requires `-d:ssl`, runtime OpenSSL, and a trust store |
 | Anthropic model | native | `newAnthropicCompatible`; injectable transport; `generateStream` reassembles Anthropic SSE |
 | Gemini model | native | `newGeminiCompatible`; injectable transport; `generateStream` reassembles Gemini SSE |
 | MCP client | native (transport seam) | `praxo/adapters/mcp`; caller supplies transport |

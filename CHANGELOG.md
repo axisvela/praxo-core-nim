@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## 0.18.0 - 2026-12-21
+
+Source tag `nim/v0.18.0`.
+
+- Add run-scoped execution deadlines, bounded outcome ledger recording, and
+  secondary-error retention to the candidate runner.
+- Emit the typed `values` cancellation projection (`status: cancelled`,
+  `reason: AGENT_CANCELLED`) before `run.failed`, preserving the cancellation
+  error when stream delivery fails.
+- Deliver OpenAI-compatible, Anthropic, and Gemini SSE delta callbacks
+  incrementally on the default HTTP transport instead of waiting for the full
+  response body.
+
 ## 0.17.0 - 2026-12-20
 
 Source tag `nim/v0.17.0`.
