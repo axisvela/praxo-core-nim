@@ -8,10 +8,10 @@ This is a language-specific discovery entry, not a guarantee of indexing or adop
 
 - package: `praxo_core`
 - registry: [Nimble/nim-lang packages (unverified)](https://github.com/axisvela/praxo-core-nim)
-- version: `0.18.0`
+- version: `0.19.0`
 - install: not published
 - install_source: `Source checkout: language/nim (see README build instructions)`
-- source_tag: `nim/v0.18.0`
+- source_tag: `nim/v0.19.0`
 - tier: Core
 - contract: `SPEC_VERSION` `0.3.0`
 - documentation: https://axisvela.github.io/praxo-core/languages/nim/
@@ -51,7 +51,7 @@ Application source is not end-to-end portfolio acceptance; read each README for 
 - Gemini model: native (`newGeminiCompatible`; injectable transport; `generateStream` reassembles Gemini SSE)
 - MCP client: native (transport seam) (`praxo/adapters/mcp`; caller supplies transport)
 - Harmovela sink: native (`newHarmovelaSink`)
-- OpenTelemetry sink: native (transport seam) (`newOtelSink`; caller supplies OTLP/HTTP transport)
+- OpenTelemetry sink: native (transport seam) (`newOtelSink` and `newOtelMetrics`; caller supplies OTLP/HTTP transport)
 - Subagent delegation: native (synchronous seam) (`subagentRun`; no asynchronous manager)
 - Retriever: native (`Document`, `Retriever`, `FuncRetriever`, `retrieveDocuments`)
 
